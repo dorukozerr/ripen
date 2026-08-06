@@ -1,5 +1,7 @@
 import * as Options from '@effect/cli/Options'
 
+import { managers } from '../manager'
+
 /**
  * Options shared by more than one command. Options used by a single command are declared next to
  * that command instead.
@@ -21,7 +23,7 @@ export const exclude = Options.text('exclude').pipe(
   Options.repeated
 )
 
-export const packageManager = Options.choice('pm', ['npm', 'pnpm', 'yarn', 'bun']).pipe(
+export const packageManager = Options.choice('pm', managers).pipe(
   Options.withPseudoName('manager'),
   Options.withDescription(
     'Treat the project as using this package manager instead of the one detection reports. Use it when detection is wrong or ambiguous.'
