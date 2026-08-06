@@ -1,20 +1,77 @@
 {
   "name": "ripen",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "0.0.2",
+  "description": "Update your projects package manager configuration and fix dependencie problems.",
+  "keywords": [
+    "dependencie checker",
+    "package manager configuration"
+  ],
+  "homepage": "https://github.com/dorukozerr/ripen",
+  "bugs": {
+    "url": "https://github.com/dorukozerr/ripen/issues"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "author": "Doruk Özer <dorukozer@protonmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dorukozerr/ripen.git"
+  },
+  "bin": {
+    "ripen": "./dist/bin.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/bin.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
+    "type-check": "tsc --noEmit --pretty",
+    "pre-commit": "pnpm run fmt && pnpm run lint && pnpm run type-check",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@effect/cli": "^0.77.0",
+    "@effect/language-service": "^0.87.1",
+    "@effect/platform": "^0.97.1",
+    "@effect/platform-node": "^0.108.1",
+    "@types/node": "^26.1.2",
+    "effect": "^3.22.1",
+    "oxfmt": "^0.62.0",
+    "oxlint": "^1.77.0",
+    "oxlint-tsgolint": "^7.0.2001",
+    "tsdown": "^0.22.14",
+    "typescript": "^7.0.2"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.5.3",
+      "version": "11.20.0",
       "onFail": "download"
     }
   },
-  "type": "module"
+  "packageManager": "pnpm@11.20.0",
+  "inlinedDependencies": {
+    "@effect/cli": "0.77.0",
+    "@effect/platform": "0.97.1",
+    "@effect/platform-node": "0.108.1",
+    "@effect/platform-node-shared": "0.61.1",
+    "@effect/printer": "0.51.0",
+    "@effect/printer-ansi": "0.51.0",
+    "@effect/typeclass": "0.41.0",
+    "effect": "3.22.1"
+  }
 }
