@@ -1,20 +1,25 @@
 {
   "name": "ripen",
-  "version": "1.0.0",
+  "version": "0.0.1-development",
   "description": "",
-  "main": "index.js",
+  "keywords": [],
+  "license": "ISC",
+  "author": "Doruk Özer <dorukozer@protonmail.com>",
+  "type": "module",
+  "main": "src/index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.5.3",
+      "version": "11.20.0",
       "onFail": "download"
     }
   },
-  "type": "module"
+  "packageManager": "pnpm@11.20.0"
 }
