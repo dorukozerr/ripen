@@ -1,6 +1,6 @@
 {
   "name": "@ripe-cli/ripen",
-  "version": "0.0.1-development",
+  "version": "0.0.1",
   "description": "Update your projects package manager configuration and fix dependency pins.",
   "keywords": [
     "dependency fix",
