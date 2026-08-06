@@ -1,8 +1,11 @@
 {
   "name": "ripen",
   "version": "0.0.2",
-  "description": "",
-  "keywords": [],
+  "description": "Update your projects package manager configuration and fix dependencie problems.",
+  "keywords": [
+    "dependencie checker",
+    "package manager configuration"
+  ],
   "homepage": "https://github.com/dorukozerr/ripen",
   "bugs": {
     "url": "https://github.com/dorukozerr/ripen/issues"
@@ -12,6 +15,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dorukozerr/ripen.git"
+  },
+  "bin": {
+    "ripen": "./dist/bin.mjs"
   },
   "files": [
     "dist"
@@ -69,8 +75,5 @@
     "@effect/printer-ansi": "0.51.0",
     "@effect/typeclass": "0.41.0",
     "effect": "3.22.1"
-  },
-  "bin": {
-    "ripen": "./dist/bin.mjs"
   }
 }
