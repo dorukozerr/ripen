@@ -56,14 +56,6 @@
     "tsdown": "^0.22.14",
     "typescript": "^7.0.2"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "11.20.0",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@11.20.0",
   "inlinedDependencies": {
     "@effect/cli": "0.77.0",
     "@effect/platform": "0.97.1",
