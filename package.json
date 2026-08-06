@@ -1,9 +1,9 @@
 {
-  "name": "@ripen/cli",
-  "version": "0.0.1",
-  "description": "Update your projects package manager configuration and fix dependencie problems.",
+  "name": "@ripe-cli/ripen",
+  "version": "0.0.1-development",
+  "description": "Update your projects package manager configuration and fix dependency pins.",
   "keywords": [
-    "dependencie checker",
+    "dependency fix",
     "package manager configuration"
   ],
   "homepage": "https://github.com/dorukozerr/ripen",
@@ -17,7 +17,7 @@
     "url": "git+https://github.com/dorukozerr/ripen.git"
   },
   "bin": {
-    "ripen": "./dist/bin.mjs"
+    "ripen": "dist/bin.mjs"
   },
   "files": [
     "dist"
