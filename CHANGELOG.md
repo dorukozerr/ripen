@@ -1,5 +1,11 @@
 # @ripe-cli/ripen
 
+## 0.0.2
+
+### Patch Changes
+
+- README.md update
+
 ## 0.0.1
 
 ### Patch Changes
