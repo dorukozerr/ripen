@@ -1,7 +1,11 @@
 import * as Command from '@effect/cli/Command'
 import * as Options from '@effect/cli/Options'
+import * as Path from '@effect/platform/Path'
+import * as Effect from 'effect/Effect'
 
-import { stub } from './stub'
+import { run } from '../flow/run'
+import { rendered } from './errors'
+import { packageManager } from './options'
 
 const cwd = Options.directory('cwd', { exists: 'yes' }).pipe(
   Options.withPseudoName('path'),
@@ -33,25 +37,23 @@ const yes = Options.boolean('yes', { aliases: ['y'] }).pipe(
  * The root command. Its options are global: `withSubcommands` provides the parsed value to every
  * subcommand, so a handler reads them with `const { cwd } = yield* ripen`.
  *
- * Running `ripen` with no subcommand runs the guided flow, which walks detect into init into check.
+ * Running `ripen` with no subcommand runs the guided flow, which is the only path that asks
+ * questions. `check` reports, `apply` writes what the flow would have written.
  */
-export const ripen = Command.make('ripen', { cwd, dryRun, json, yes }, (config) =>
-  stub('The guided flow', {
-    plan: [
-      'Detect the package manager and report any lockfile conflicts',
-      'Walk through the package manager security configuration',
-      'Audit the resolved dependencies against the configured minimum release age',
-      'Point at `ripen apply` when dependencies need to be rolled back'
-    ],
-    settings: [
-      ['cwd', config.cwd],
-      ['dry-run', String(config.dryRun)],
-      ['json', String(config.json)],
-      ['yes', String(config.yes)]
-    ]
+export const ripen = Command.make('ripen', { cwd, dryRun, json, packageManager, yes }, (config) =>
+  Effect.gen(function* () {
+    const path = yield* Path.Path
+
+    yield* rendered(
+      run({
+        auto: config.yes || config.json,
+        cwd: path.resolve(config.cwd),
+        override: config.packageManager
+      })
+    )
   })
 ).pipe(
   Command.withDescription(
-    'Configure a project package manager for supply chain safety, then hold its dependencies back to versions that have been public long enough to be trusted.\n\nRun with no subcommand to be walked through the whole thing.'
+    'Configure a project package manager for supply chain safety, then hold its dependencies back to versions that have been public long enough to be trusted.\n\nRun with no subcommand to be walked through every decision.'
   )
 )
