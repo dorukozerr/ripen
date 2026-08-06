@@ -17,7 +17,7 @@
     "url": "git+https://github.com/dorukozerr/ripen.git"
   },
   "bin": {
-    "ripen": "dist/bin.mjs"
+    "ripen": "./dist/bin.mjs"
   },
   "files": [
     "dist"
