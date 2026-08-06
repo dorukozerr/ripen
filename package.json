@@ -1,5 +1,5 @@
 {
-  "name": "ripen",
+  "name": "@ripen/cli",
   "version": "0.0.1",
   "description": "Update your projects package manager configuration and fix dependencie problems.",
   "keywords": [
