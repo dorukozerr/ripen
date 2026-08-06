@@ -1,29 +1,51 @@
 import * as Command from '@effect/cli/Command'
+import * as Path from '@effect/platform/Path'
+import * as Terminal from '@effect/platform/Terminal'
 import * as Effect from 'effect/Effect'
 import * as Option from 'effect/Option'
+import * as Record from 'effect/Record'
 
+import { inspect, render } from '../overview'
+import { section } from '../report'
+import { rendered } from './errors'
 import { exclude, minAge, prodOnly } from './options'
 import { ripen } from './root'
-import { stub } from './stub'
 
-export const check = Command.make('check', { exclude, minAge, prodOnly }, (config) =>
-  Effect.gen(function* () {
-    const global = yield* ripen
+/** A dependency block: the entries when the field is there, and how the section is labelled. */
+const dependencies = (title: string, block: Option.Option<{ readonly [name: string]: string }>) =>
+  Option.match(block, {
+    onNone: () => section(`${title} (field absent)`, []),
+    onSome: (versions) => {
+      const entries = Record.toEntries(versions)
 
-    yield* stub('ripen check', {
-      plan: [
-        'Read the configured minimum release age, unless --min-age overrides it',
-        'Look up the publish time of every version the lockfile resolved to',
-        'Report each dependency that is younger than the threshold, and how much younger',
-        'Exit non zero when at least one dependency violates the threshold, so CI can gate on it'
-      ],
-      settings: [
-        ['cwd', global.cwd],
-        ['json', String(global.json)],
-        ['min-age', Option.getOrElse(config.minAge, () => '(from config)')],
-        ['prod-only', String(config.prodOnly)],
-        ['exclude', config.exclude.length === 0 ? '(none)' : config.exclude.join(', ')]
-      ]
-    })
+      return entries.length === 0
+        ? section(`${title} (empty)`, [])
+        : section(`${title} (${entries.length})`, entries)
+    }
   })
-).pipe(Command.withDescription('Audit dependencies against the minimum release age'))
+
+export const check = Command.make('check', { exclude, minAge, prodOnly }, () =>
+  rendered(
+    Effect.gen(function* () {
+      const global = yield* ripen
+      const path = yield* Path.Path
+      const terminal = yield* Terminal.Terminal
+
+      const cwd = path.resolve(global.cwd)
+      const overview = yield* inspect(cwd)
+
+      const blocks = Option.match(overview.manifest, {
+        onNone: () => '',
+        onSome: (pkg) =>
+          dependencies('DEPENDENCIES', pkg.dependencies) +
+          dependencies('DEV DEPENDENCIES', pkg.devDependencies)
+      })
+
+      yield* terminal.display(`${render(cwd, overview)}${blocks}\n`)
+    })
+  )
+).pipe(
+  Command.withDescription(
+    'Report the package manager in use, the settings in effect, and what is at risk'
+  )
+)
